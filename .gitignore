@@ -1,1 +1,24 @@
+# Ignore the config.json file
 config.json
+
+# FFmpeg local (cada pessoa baixa o seu, veja o README)
+ffmpeg/
+
+# Downloads feitos pelo app
+Downloads/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# PyInstaller
+build/
+dist/
+
+# Editor
+.vscode/
+
+# Backup antigo
+backup_main.py

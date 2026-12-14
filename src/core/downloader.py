@@ -1,5 +1,6 @@
 import os
 import subprocess
+import re
 
 from src.utils.caminhos import (
     localizar_ytdlp,
@@ -27,7 +28,7 @@ def montar_comando(download):
     qualidade = download["qualidade"]
     link = download["link"]
 
-    if tipo == "MP3 (ÁUDIO)":
+    if tipo.upper().startswith("MP3"):
         mapa_audio = {
             "48kbps (Baixa)": ("48K", "48kbps"),
             "128kbps (Normal)": ("128K", "128kbps"),
@@ -35,7 +36,13 @@ def montar_comando(download):
             "256kbps (Premium)": ("256K", "256kbps")
         }
 
-        bitrate, tag = mapa_audio[qualidade]
+        match = re.match(r"\s*(\d+)\s*k", qualidade, re.IGNORECASE)
+
+        if not match:
+            raise ValueError(f"Qualidade de áudio inválida: {qualidade!r}")
+
+        kbps = match.group(1)
+        bitrate, tag = f"{kbps}K", f"{kbps}kbps"
 
         output = os.path.join(
             pasta,
