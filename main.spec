@@ -4,10 +4,7 @@
 a = Analysis(
     ['src/main.py'],
     pathex=['.'],
-    binaries=[
-        ('ffmpeg/ffmpeg.exe', '.'),
-        ('ffmpeg/ffprobe.exe', '.'),
-    ],
+    binaries=[],
     datas=[],
     hiddenimports=[],
     hookspath=[],
@@ -25,7 +22,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='main',
+    name='PyDownloader',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
