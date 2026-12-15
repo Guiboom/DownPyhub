@@ -2,9 +2,12 @@
 
 
 a = Analysis(
-    ['main.py'],
-    pathex=[],
-    binaries=[],
+    ['src/main.py'],
+    pathex=['.'],
+    binaries=[
+        ('ffmpeg/ffmpeg.exe', '.'),
+        ('ffmpeg/ffprobe.exe', '.'),
+    ],
     datas=[],
     hiddenimports=[],
     hookspath=[],
